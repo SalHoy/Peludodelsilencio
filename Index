@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peludos del barrio el silencio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-emerald-600 text-white py-8 px-4 shadow-md">
+        <div class="max-w-xl mx-auto text-center">
+            <span class="bg-emerald-700 text-xs uppercase px-3 py-1 rounded-full font-semibold tracking-wider">JAC El Silencio & Fundaciones Aliadas</span>
+            <h1 class="text-3xl font-bold mt-2">Peludos del barrio el silencio</h1>
+            <p class="text-emerald-100 mt-1 text-sm">Censo comunitario, bienestar animal y control sanitario por cuadras.</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-xl mx-auto p-4 md:p-6 mb-12">
+        
+        <!-- Info Card -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+            <h2 class="font-bold text-slate-700 text-lg mb-2">🐾 ¡Súmate a la Causa!</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Ayúdanos a consolidar el censo de perritos y gatitos comunitarios, y reporta situaciones sanitarias o presencia de vectores en tu cuadra para gestionar soluciones rápidas.
+            </p>
+        </div>
+
+        <!-- Formulario -->
+        <form id="censusForm" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+            
+            <!-- Datos de Contacto -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">👤 Tu Nombre / Apellido:</label>
+                    <input type="text" id="nombreContacto" required placeholder="Ej: María Pérez" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">📱 Teléfono de Contacto:</label>
+                    <input type="tel" id="telefonoContacto" required placeholder="Ej: 3001234567" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+            </div>
+
+            <!-- Dirección o Cuadra -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">📍 Dirección / Ubicación (Calle o Carrera):</label>
+                <input type="text" id="direccion" required placeholder="Ej: Calle 74 con Carrera 27" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+            </div>
+
+            <!-- Cantidad de Peludos -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">🐶 Perros comunitarios:</label>
+                    <input type="number" id="perros" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">🐱 Gatos comunitarios:</label>
+                    <input type="number" id="gatos" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+            </div>
+
+            <!-- Estado de Salud / Nombres -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">🩺 Observaciones de salud o nombres:</label>
+                <textarea id="observaciones" rows="2" placeholder="Ej: Hay una perrita lactante, o necesitan agua urgente..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+            </div>
+
+            <!-- Presencia de Vectores -->
+            <div class="border-t pt-4">
+                <label class="block text-sm font-semibold text-slate-700 mb-2">⚠️ Reporte de vectores en la zona:</label>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-2 text-sm text-slate-600">
+                        <input type="checkbox" id="vectorRatas" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                        <span>Presencia de ratas / roedores</span>
+                    </label>
+                    <label class="flex items-center space-x-2 text-sm text-slate-600">
+                        <input type="checkbox" id="vectorCaracoles" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                        <span>Presencia de caracoles africanos</span>
+                    </label>
+                    <label class="flex items-center space-x-2 text-sm text-slate-600">
+                        <input type="checkbox" id="vectorOtros" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                        <span>Otros vectores o basuras acumuladas</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Adjuntar información extra -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">📎 Información o detalles adicionales:</label>
+                <input type="text" id="infoExtra" placeholder="Algún detalle o referencia adicional..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+            </div>
+
+            <!-- Botón Enviar WhatsApp -->
+            <button type="button" onclick="enviarWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-md flex items-center justify-center space-x-2 text-sm">
+                <span>💬 Enviar reporte por WhatsApp</span>
+            </button>
+        </form>
+
+        <!-- Footer Colaborativo -->
+        <div class="text-center mt-6 text-xs text-slate-400">
+            <p>Junta de Acción Comunal • Fundación Orgullo Colombiano • Fundación Salud Hoy</p>
+        </div>
+    </main>
+
+    <script>
+        function enviarWhatsApp() {
+            const nombre = document.getElementById('nombreContacto').value.trim();
+            const telefono = document.getElementById('telefonoContacto').value.trim();
+            const direccion = document.getElementById('direccion').value.trim();
+            const perros = document.getElementById('perros').value;
+            const gatos = document.getElementById('gatos').value;
+            const observaciones = document.getElementById('observaciones').value.trim();
+            const infoExtra = document.getElementById('infoExtra').value.trim();
+
+            const vectorRatas = document.getElementById('vectorRatas').checked ? 'Sí' : 'No';
+            const vectorCaracoles = document.getElementById('vectorCaracoles').checked ? 'Sí' : 'No';
+            const vectorOtros = document.getElementById('vectorOtros').checked ? 'Sí' : 'No';
+
+            if (!nombre || !telefono || !direccion) {
+                alert('Por favor completa tu nombre, teléfono y dirección antes de enviar.');
+                return;
+            }
+
+            let mensaje = `📋 *REPORTE - PELUDOS DEL BARRIO EL SILENCIO* 🐾\n\n`;
+            mensaje += `👤 *Contacto:* ${nombre}\n`;
+            mensaje += `📱 *Teléfono:* ${telefono}\n`;
+            mensaje += `📍 *Ubicación:* ${direccion}\n\n`;
+            mensaje += `🐶 *Perros registrados:* ${perros}\n`;
+            mensaje += `🐱 *Gatos registrados:* ${gatos}\n`;
+            
+            if (observaciones) {
+                mensaje += `🩺 *Observaciones:* ${observaciones}\n`;
+            }
+
+            mensaje += `\n⚠️ *CONTROL DE VECTORES:*\n`;
+            mensaje += `- Ratas: ${vectorRatas}\n`;
+            mensaje += `- Caracoles africanos: ${vectorCaracoles}\n`;
+            mensaje += `- Otros vectores: ${vectorOtros}\n`;
+
+            if (infoExtra) {
+                mensaje += `\n📎 *Detalle adicional:* ${infoExtra}\n`;
+            }
+
+            mensaje += `\n_Enviado desde la plataforma comunitaria._`;
+
+            // Número institucional o de coordinación
+            const numeroWhatsApp = "573042908325"; 
+            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${encodeURIComponent(mensaje)}`;
+            
+            window.open(urlWhatsApp, '_blank');
+        }
+    </script>
+</body>
+</html>
